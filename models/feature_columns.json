@@ -1,0 +1,10 @@
+[
+  "age",
+  "sex",
+  "bmi",
+  "children",
+  "smoker",
+  "region_northwest",
+  "region_southeast",
+  "region_southwest"
+]

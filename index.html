@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Insurance Cost Prediction - Project Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--s-4);
+    }
+
+    /* Top navigation / header */
+    header {
+      border-bottom: var(--border);
+      padding: var(--s-4) 0;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-meta {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    /* Hero section: Asymmetric statement */
+    .hero {
+      padding: var(--s-6) 0 var(--s-5) 0;
+      border-bottom: var(--border);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--s-5);
+      align-items: start;
+    }
+
+    .headline {
+      font-family: var(--font-heading);
+      font-size: var(--fs-hero);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .headline-accent {
+      color: var(--accent);
+    }
+
+    .hero-context {
+      font-size: var(--fs-lg);
+      color: var(--muted);
+      line-height: 1.5;
+      padding-top: var(--s-2);
+    }
+
+    .hero-stats {
+      margin-top: var(--s-4);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--s-3);
+    }
+
+    .stat-box {
+      border-top: var(--border);
+      padding-top: var(--s-2);
+    }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: var(--fs-2xl);
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section baseline */
+    section {
+      padding: var(--s-6) 0;
+      border-bottom: var(--border);
+    }
+
+    .section-head {
+      margin-bottom: var(--s-4);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: var(--s-1);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: var(--fs-2xl);
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: var(--fs-base);
+      max-width: 680px;
+      margin-top: var(--s-2);
+    }
+
+    /* Data table layout */
+    .table-container {
+      overflow-x: auto;
+      margin-top: var(--s-4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-sm);
+      text-align: left;
+    }
+
+    th {
+      border-bottom: 2px solid var(--text);
+      padding: var(--s-2) var(--s-3);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: var(--fs-xs);
+      color: var(--text);
+    }
+
+    td {
+      border-bottom: var(--border);
+      padding: var(--s-3);
+      color: var(--text);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .params-col {
+      min-width: 180px;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+    }
+
+    .winner-row td {
+      font-weight: 600;
+    }
+
+    .winner-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+      margin-left: var(--s-2);
+      font-weight: normal;
+    }
+
+    .live-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-3);
+      margin-top: var(--s-4);
+      padding: var(--s-3);
+      border: var(--border);
+      background: var(--surface);
+      border-radius: var(--radius);
+    }
+
+    .live-controls button {
+      border: 0;
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .live-controls button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .live-controls input {
+      max-width: 100%;
+      font: inherit;
+    }
+
+    .live-status {
+      flex-basis: 100%;
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    .live-status[data-error="true"] {
+      color: var(--accent);
+    }
+
+    /* Section 2: Split Visuals (Charts side-by-side) */
+    .visual-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-5);
+      margin-top: var(--s-4);
+      align-items: start;
+    }
+
+    .chart-panel {
+      border: var(--border);
+      background: var(--surface);
+      padding: var(--s-3);
+      border-radius: var(--radius);
+    }
+
+    .chart-panel img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .chart-caption {
+      margin-top: var(--s-2);
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Section 3: Asymmetric Insights */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 4fr 8fr;
+      gap: var(--s-5);
+      margin-top: var(--s-4);
+    }
+
+    .insight-lead {
+      border-left: 2px solid var(--accent);
+      padding-left: var(--s-3);
+    }
+
+    .insight-lead h3 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-xl);
+      line-height: 1.25;
+      margin-bottom: var(--s-2);
+    }
+
+    .insight-lead p {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    .insight-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    .insight-item {
+      border-bottom: var(--border);
+      padding-bottom: var(--s-3);
+    }
+
+    .insight-item h4 {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      margin-bottom: var(--s-1);
+    }
+
+    .insight-item p {
+      color: var(--muted);
+      font-size: var(--fs-sm);
+    }
+
+    /* Section 4: MongoDB Specs List */
+    .mongo-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-4);
+      margin-top: var(--s-4);
+    }
+
+    .mongo-card {
+      border: var(--border);
+      padding: var(--s-4);
+      background: var(--surface);
+      border-radius: var(--radius);
+    }
+
+    .mongo-card h4 {
+      font-family: var(--font-mono);
+      font-size: var(--fs-sm);
+      color: var(--accent);
+      margin-bottom: var(--s-2);
+    }
+
+    .mongo-card p {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--s-5) 0;
+      color: var(--muted);
+      font-size: var(--fs-xs);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-content a {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-split, .visual-split, .insight-grid, .mongo-list {
+        grid-template-columns: 1fr;
+        gap: var(--s-4);
+      }
+      .headline {
+        font-size: var(--fs-2xl);
+      }
+      .footer-content {
+        flex-direction: column;
+        gap: var(--s-2);
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header>
+    <div class="container nav-bar">
+      <span class="brand">Medical Cost Analytics</span>
+    </div>
+  </header>
+
+  <!-- Hero: Main finding -->
+  <section class="hero">
+    <div class="container hero-split">
+      <div>
+        <h1 class="headline">Smokers pay <span id="smoker-ratio" class="headline-accent">—</span> more for medical insurance.</h1>
+      </div>
+      <div>
+        <p class="hero-context">
+          An end-to-end data pipeline integrating MongoDB storage, analytical aggregation pipelines, and dual-task predictive modeling on your selected policyholder dataset.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-number" id="smoker-mean">$—</div>
+            <div class="stat-label">Smoker Mean Cost</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="non-smoker-mean">$—</div>
+            <div class="stat-label">Non-Smoker Mean Cost</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="best-r2">—</div>
+            <div class="stat-label">Best Regression R²</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="best-accuracy">—</div>
+            <div class="stat-label">Best Classifier Acc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Model Benchmarks -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Model Performance Benchmarks</h2>
+        <p class="section-desc">Each selected CSV is stored in MongoDB, loaded back from the database, and evaluated on a held-out test split. Evaluation metrics are also saved to MongoDB.</p>
+        <div class="live-controls">
+          <label for="dataset-file">Upload a different insurance CSV (optional):</label>
+          <input id="dataset-file" type="file" accept=".csv,text/csv">
+          <button id="run-models" type="button">Run models on default dataset</button>
+          <span id="live-status" class="live-status" role="status" aria-live="polite">Loading data/insurance.csv…</span>
+        </div>
+      </div>
+
+      <!-- Regression Table -->
+      <h3 style="font-family: var(--font-heading); font-size: var(--fs-lg); margin-top: var(--s-4);">Regression: Continuous Cost Prediction</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Architecture</th>
+              <th class="params-col">Key Hyperparameters</th>
+              <th class="num-col">Test R² Score</th>
+              <th class="num-col">MAE ($)</th>
+              <th class="num-col">RMSE ($)</th>
+            </tr>
+          </thead>
+          <tbody id="regression-results">
+            <tr><td colspan="5">Waiting for live model evaluation…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Classification Table -->
+      <h3 id="classification-title" style="font-family: var(--font-heading); font-size: var(--fs-lg); margin-top: var(--s-5);">Classification: High vs Low Cost Risk Tier</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Architecture</th>
+              <th class="params-col">Key Hyperparameters</th>
+              <th class="num-col">Accuracy</th>
+              <th class="num-col">Precision</th>
+              <th class="num-col">Recall</th>
+              <th class="num-col">F1 Score</th>
+            </tr>
+          </thead>
+          <tbody id="classification-results">
+            <tr><td colspan="6">Waiting for live model evaluation…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Visual Evidence -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Exploratory & Predictive Visuals</div>
+        <h2 class="section-title">Core Analytical Visualizations</h2>
+        <p class="section-desc">Charts are generated from the currently uploaded CSV and its trained models.</p>
+      </div>
+
+      <div class="visual-split">
+        <div class="chart-panel">
+          <img id="chart-actual-vs-predicted" alt="Actual vs Predicted Charges" width="600" height="428" hidden>
+          <p class="chart-placeholder">Upload a CSV and run the models to generate this chart.</p>
+          <div class="chart-caption">
+            <strong>Actual vs Predicted Fit:</strong> Random Forest predictions compared with actual charges in the held-out test data.
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <img id="chart-feature-importance" alt="Feature Importance Horizontal Bar Chart" width="600" height="385" hidden>
+          <p class="chart-placeholder">Upload a CSV and run the models to generate this chart.</p>
+          <div class="chart-caption">
+            <strong>Feature Importance:</strong> Relative contribution of each feature in the uploaded dataset’s Random Forest model.
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-split" style="margin-top: var(--s-4);">
+        <div class="chart-panel">
+          <img id="chart-bmi-vs-charges" alt="BMI vs Charges Scatter Plot" width="600" height="360" hidden>
+          <p class="chart-placeholder">Upload a CSV and run the models to generate this chart.</p>
+          <div class="chart-caption">
+            <strong>BMI and Charges:</strong> Uploaded records shown by BMI, charges, and smoker status.
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <img id="chart-region-avg-charges" alt="Regional Average Charges Bar Chart" width="600" height="360" hidden>
+          <p class="chart-placeholder">Upload a CSV and run the models to generate this chart.</p>
+          <div class="chart-caption">
+            <strong>Regional Average:</strong> Average charges for each region in the uploaded dataset.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Engineering & Architecture -->
+  
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <span>Medical Insurance Cost Prediction Project • Classroom Deliverable</span>
+    </div>
+  </footer>
+
+  <script>
+    const runButton = document.getElementById("run-models");
+    const datasetInput = document.getElementById("dataset-file");
+    const statusMessage = document.getElementById("live-status");
+
+    function showStatus(message, isError = false) {
+      statusMessage.textContent = message;
+      statusMessage.dataset.error = String(isError);
+    }
+
+    function renderMetricRows(targetId, rows, hyperparameters, columns, winner, formatters) {
+      const body = document.getElementById(targetId);
+      body.replaceChildren();
+      Object.entries(rows)
+        .sort(([first], [second]) => first.localeCompare(second))
+        .forEach(([model, metrics]) => {
+          const row = document.createElement("tr");
+          if (model === winner) row.className = "winner-row";
+
+          const modelCell = document.createElement("td");
+          modelCell.append(document.createTextNode(model));
+          if (model === winner) {
+            const badge = document.createElement("span");
+            badge.className = "winner-tag";
+            badge.textContent = "Top Performer";
+            modelCell.append(badge);
+          }
+          row.append(modelCell);
+
+          const parameterCell = document.createElement("td");
+          parameterCell.className = "params-col";
+          const modelParameters = hyperparameters?.[model];
+          parameterCell.textContent = modelParameters
+            ? Object.entries(modelParameters)
+                .map(([parameter, value]) => `${parameter}: ${value}`)
+                .join(", ")
+            : "Unavailable — restart the server";
+          row.append(parameterCell);
+
+          columns.forEach(({ label, key }) => {
+            const cell = document.createElement("td");
+            cell.className = "num-col";
+            cell.textContent = formatters[key](metrics[key]);
+            row.append(cell);
+          });
+          body.append(row);
+        });
+    }
+
+    async function evaluateModels() {
+      const file = datasetInput.files[0];
+
+      runButton.disabled = true;
+      showStatus(
+        file
+          ? `Training models on ${file.name} and calculating metrics…`
+          : "Loading data/insurance.csv and calculating metrics…"
+      );
+      document.getElementById("regression-results").innerHTML =
+        '<tr><td colspan="5">Evaluating…</td></tr>';
+      document.getElementById("classification-results").innerHTML =
+        '<tr><td colspan="6">Evaluating…</td></tr>';
+      resetDashboardCharts();
+
+      try {
+        let response;
+        try {
+          if (file) {
+            const csv = await file.text();
+            response = await fetch("/api/benchmark", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ csv, filename: file.name })
+            });
+          } else {
+            response = await fetch("/api/benchmark");
+          }
+        } catch (error) {
+          throw new Error(
+            "Cannot reach the model service. Run 'python -m app.server' in the project folder, then open http://127.0.0.1:8000."
+          );
+        }
+
+        const responseText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(responseText);
+        } catch (error) {
+          throw new Error(
+            "The model service returned an invalid response. Run 'python -m app.server' and open http://127.0.0.1:8000 (do not open index.html directly or use VS Code Live Server)."
+          );
+        }
+        if (!response.ok) throw new Error(result.error || "Model evaluation failed.");
+        updateDashboardCharts(result.charts);
+
+        const regression = result.regression;
+        const classification = result.classification;
+        const hasHyperparameters =
+          result.regression_hyperparameters &&
+          result.classification_hyperparameters;
+        const bestRegression = Object.keys(regression).reduce((best, name) =>
+          regression[name].r2 > regression[best].r2 ? name : best
+        );
+        const bestClassifier = Object.keys(classification).reduce((best, name) =>
+          classification[name].f1 > classification[best].f1 ? name : best
+        );
+
+        renderMetricRows("regression-results", regression, result.regression_hyperparameters, [
+          { label: "R² Score", key: "r2" },
+          { label: "MAE ($)", key: "mae" },
+          { label: "RMSE ($)", key: "rmse" }
+        ], bestRegression, {
+          r2: value => Number(value).toFixed(4),
+          mae: value => Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+          rmse: value => Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        });
+
+        renderMetricRows("classification-results", classification, result.classification_hyperparameters, [
+          { label: "Accuracy", key: "accuracy" },
+          { label: "Precision", key: "precision" },
+          { label: "Recall", key: "recall" },
+          { label: "F1 Score", key: "f1" }
+        ], bestClassifier, {
+          accuracy: value => `${(Number(value) * 100).toFixed(2)}%`,
+          precision: value => Number(value).toFixed(4),
+          recall: value => Number(value).toFixed(4),
+          f1: value => Number(value).toFixed(4)
+        });
+
+        document.getElementById("smoker-mean").textContent =
+          `$${Number(result.smoker_mean_charges).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+        document.getElementById("non-smoker-mean").textContent =
+          `$${Number(result.non_smoker_mean_charges).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+        document.getElementById("best-r2").textContent =
+          Number(regression[bestRegression].r2).toFixed(4);
+        document.getElementById("best-accuracy").textContent =
+          `${(Number(classification[bestClassifier].accuracy) * 100).toFixed(2)}%`;
+        document.getElementById("classification-title").textContent =
+          `Classification: High vs Low Cost Risk Tier (Threshold: $${Number(result.median_charges).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`;
+        showStatus(
+          hasHyperparameters
+            ? `Saved ${result.records.toLocaleString()} ${result.source} records to ${result.mongo.database}.${result.mongo.dataset_collection}; saved model metrics to ${result.mongo.database}.${result.mongo.results_collection}. Run ${result.run_id}.`
+            : "Evaluation completed, but this server is outdated and did not return hyperparameters. Restart it with 'python -m app.server' to show them."
+        );
+        document.getElementById("smoker-ratio").textContent =
+          `${(Number(result.smoker_mean_charges) / Number(result.non_smoker_mean_charges)).toFixed(1)} times`;
+      } catch (error) {
+        showStatus(error.message, true);
+        document.getElementById("regression-results").innerHTML =
+          '<tr><td colspan="5">Could not calculate model results.</td></tr>';
+        document.getElementById("classification-results").innerHTML =
+          '<tr><td colspan="6">Could not calculate model results.</td></tr>';
+      } finally {
+        runButton.disabled = false;
+      }
+    }
+
+    function resetDashboardCharts() {
+      document.querySelectorAll(".chart-panel img[id^='chart-']").forEach(image => {
+        image.hidden = true;
+        image.removeAttribute("src");
+        image.nextElementSibling.hidden = false;
+      });
+    }
+
+    function updateDashboardCharts(charts) {
+      const chartElements = {
+        actual_vs_predicted: "chart-actual-vs-predicted",
+        feature_importance: "chart-feature-importance",
+        bmi_vs_charges: "chart-bmi-vs-charges",
+        region_avg_charges: "chart-region-avg-charges"
+      };
+      for (const [chartName, elementId] of Object.entries(chartElements)) {
+        if (!charts?.[chartName]) {
+          throw new Error(`The server did not return the ${chartName} chart.`);
+        }
+        const image = document.getElementById(elementId);
+        image.src = charts[chartName];
+        image.hidden = false;
+        image.nextElementSibling.hidden = true;
+      }
+    }
+
+    runButton.addEventListener("click", evaluateModels);
+    datasetInput.addEventListener("change", () => {
+      const hasFile = datasetInput.files.length > 0;
+      runButton.textContent = hasFile
+        ? "Run models on selected CSV"
+        : "Run models on default dataset";
+      showStatus(
+        hasFile
+          ? `Ready to evaluate ${datasetInput.files[0].name}.`
+          : "No upload selected. The default data/insurance.csv dataset will be used."
+      );
+    });
+    evaluateModels();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root {
+  /* Color: max 4 core colors + neutrals */
+  --bg:        #F6F3EE;   /* warm off-white */
+  --surface:   #FFFFFF;   /* used sparingly */
+  --text:      #1B1B1B;   /* near-black, never pure #000 */
+  --muted:     #6B6A66;   /* secondary text */
+  --line:      #DAD6CD;   /* 1px borders */
+  --accent:    #C8452B;   /* ONE accent, used rarely */
+
+  /* Typography */
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body:    "DM Sans", "Helvetica Neue", sans-serif;
+  --font-mono:    "JetBrains Mono", monospace; /* only for code/numbers */
+
+  /* Type scale (1.25 ratio) */
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.563rem;
+  --fs-2xl: 2.441rem;
+  --fs-3xl: 3.815rem;
+  --fs-hero: clamp(3rem, 8vw, 6.5rem);
+
+  /* Spacing scale */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px;
+  --s-5: 48px; --s-6: 96px; --s-7: 160px;
+
+  /* Shape */
+  --radius: 4px;          /* small, consistent */
+  --border: 1px solid var(--line);
+}
+

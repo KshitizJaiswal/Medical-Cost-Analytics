@@ -1,0 +1,3 @@
+Model,R2 Score,MAE ($),RMSE ($)
+RandomForestRegressor,0.8909,2507.13,4478.1
+LinearRegression,0.8069,4177.05,5956.34
