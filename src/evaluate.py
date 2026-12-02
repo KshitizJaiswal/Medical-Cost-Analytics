@@ -1,8 +1,8 @@
 """
 Evaluation and visualization module for Medical Insurance Cost Prediction.
 Computes regression (R², MAE, RMSE) and classification (Accuracy, Precision,
-Recall, F1, Confusion Matrix) metrics. Saves results to MongoDB and outputs/
-directory, and produces charts following design_rules.md aesthetics.
+Recall, F1, Confusion Matrix) metrics, saves results to MongoDB and outputs/,
+and generates evaluation charts.
 """
 
 from pathlib import Path
@@ -28,10 +28,7 @@ from src.db_utils import get_db, save_model_result
 
 
 def set_design_style():
-    """
-    Configure matplotlib aesthetic parameters to adhere strictly to design_rules.md:
-    Warm palette, subtle lines, no gradients, high legibility.
-    """
+    """Configure matplotlib styling for charts."""
     plt.rcParams.update(
         {
             "figure.facecolor": PALETTE["bg"],
@@ -184,8 +181,7 @@ def generate_all_charts(
     output_dir: Optional[str] = None,
 ) -> List[str]:
     """
-    Generate and save all 10 project charts with restrained, publication-grade styling.
-    Saved at 150 DPI into outputs/.
+    Generate and save all 11 evaluation charts at 150 DPI into outputs/.
     """
     set_design_style()
     out_path = Path(output_dir or OUTPUT_DIR)
@@ -433,8 +429,6 @@ def generate_all_charts(
     y_test_clf = data["y_clf_test"]
 
     for clf_name, clf_model in models_clf.items():
-        if clf_name.endswith("_grid"):
-            continue
         fig, ax = plt.subplots(figsize=(5.5, 4.5))
         y_pred = clf_model.predict(X_test_clf)
         cm = confusion_matrix(y_test_clf, y_pred)

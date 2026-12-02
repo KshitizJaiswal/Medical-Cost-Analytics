@@ -28,7 +28,7 @@ OUTPUT_DIR = os.getenv("OUTPUT_DIR", str(BASE_DIR / "outputs"))
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 
-# Design system tokens (following design_rules.md)
+# Chart and dashboard color palette
 PALETTE = {
     "bg": "#F6F3EE",        # warm off-white
     "surface": "#FFFFFF",   # surface

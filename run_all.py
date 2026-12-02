@@ -32,7 +32,6 @@ from src.db_utils import (
     agg_avg_charges_by_region,
     agg_by_age_group,
     demo_update_delete,
-    fetch_dataframe,
     get_all_results,
 )
 from src.preprocess import prepare_data
@@ -190,7 +189,7 @@ def main():
     print(f"Total documents in 'model_results': {len(df_db_results)}")
 
     # 10. Save Charts & Export CSVs
-    print_header("Step 10: Generating Publication Charts and Exporting CSVs")
+    print_header("Step 10: Generating Charts and Exporting CSVs")
     reg_csv, clf_csv = export_results_csv(df_reg, df_clf)
     print(f"Exported regression results:     {reg_csv}")
     print(f"Exported classification results: {clf_csv}")
@@ -205,7 +204,7 @@ def main():
         df_reg_metrics=df_reg,
         df_clf_metrics=df_clf,
     )
-    print(f"Generated {len(charts)} publication-quality charts in '{OUTPUT_DIR}':")
+    print(f"Generated {len(charts)} charts in '{OUTPUT_DIR}':")
     for cp in charts:
         print(f"  [OK] {Path(cp).name}")
 

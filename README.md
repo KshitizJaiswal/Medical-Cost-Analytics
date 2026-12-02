@@ -11,7 +11,7 @@ A data science project that ingests medical insurance policyholder records into 
   - **Regression:** Predict continuous medical charges using Linear Regression and Random Forest Regressor.
   - **Classification:** Predict whether an individual incurs High vs Low costs relative to the population median using Logistic Regression and Decision Tree Classifier.
 - **Evaluation:** Evaluated on held-out test data using R², MAE, RMSE, Accuracy, Precision, Recall, F1 score, and Confusion Matrices.
-- **Visuals:** 10 publication charts styled with restrained tones (warm off-white background, terracotta accent, clean typography, zero clutter).
+- **Visuals:** 11 evaluation charts exported to `outputs/` and live dashboard visualizations.
 
 ---
 
@@ -26,7 +26,7 @@ A data science project that ingests medical insurance policyholder records into 
 
 ### Step 1: Clone or open workspace
 ```bash
-cd "Jhantu_ Project"
+cd mongo_project
 ```
 
 ### Step 2: Create and activate virtual environment
@@ -44,7 +44,7 @@ source .venv/bin/activate
 
 ### Step 3: Install dependencies
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Step 4: Configure environment variables
@@ -102,14 +102,16 @@ Keep the server running while using the dashboard. Do not open `index.html` dire
 ## 6. Project Structure
 
 ```
-insurance-ml-mongodb/
+mongo_project/
+├── app/
+│   └── server.py                # Local HTTP server and /api/benchmark endpoint
 ├── data/
 │   └── insurance.csv            # 1,338 policyholder records
 ├── notebooks/
 │   └── insurance_project.ipynb  # Complete notebook running top to bottom
 ├── src/
 │   ├── __init__.py
-│   ├── config.py                # Environment loading and design tokens
+│   ├── config.py                # Environment loading and palette configuration
 │   ├── db_utils.py              # PyMongo connection, queries, aggregations, results persistence
 │   ├── preprocess.py            # MongoDB data fetch, duplicate removal, encoding, train/test split, scaling
 │   ├── models.py                # Model builders and training routines
@@ -130,7 +132,10 @@ insurance-ml-mongodb/
 │   └── classification_results.csv
 ├── styles/
 │   └── tokens.css               # Design tokens (colors, fonts, spacing)
+├── tests/
+│   └── test_live_evaluation.py  # Unit tests for dashboard dataset evaluation
 ├── .env.example                 # Template for database URI
+├── index.html                   # Live model dashboard UI
 ├── requirements.txt             # Python package dependencies
 ├── run_all.py                   # Automated end-to-end execution script
 └── README.md                    # Project documentation

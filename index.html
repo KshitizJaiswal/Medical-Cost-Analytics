@@ -53,12 +53,6 @@
       text-decoration: none;
     }
 
-    .nav-meta {
-      font-family: var(--font-mono);
-      font-size: var(--fs-xs);
-      color: var(--muted);
-    }
-
     /* Hero section: Asymmetric statement */
     .hero {
       padding: var(--s-6) 0 var(--s-5) 0;
@@ -285,81 +279,6 @@
       line-height: 1.4;
     }
 
-    /* Section 3: Asymmetric Insights */
-    .insight-grid {
-      display: grid;
-      grid-template-columns: 4fr 8fr;
-      gap: var(--s-5);
-      margin-top: var(--s-4);
-    }
-
-    .insight-lead {
-      border-left: 2px solid var(--accent);
-      padding-left: var(--s-3);
-    }
-
-    .insight-lead h3 {
-      font-family: var(--font-heading);
-      font-size: var(--fs-xl);
-      line-height: 1.25;
-      margin-bottom: var(--s-2);
-    }
-
-    .insight-lead p {
-      color: var(--muted);
-      font-size: var(--fs-sm);
-    }
-
-    .insight-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-3);
-    }
-
-    .insight-item {
-      border-bottom: var(--border);
-      padding-bottom: var(--s-3);
-    }
-
-    .insight-item h4 {
-      font-family: var(--font-heading);
-      font-size: var(--fs-lg);
-      margin-bottom: var(--s-1);
-    }
-
-    .insight-item p {
-      color: var(--muted);
-      font-size: var(--fs-sm);
-    }
-
-    /* Section 4: MongoDB Specs List */
-    .mongo-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--s-4);
-      margin-top: var(--s-4);
-    }
-
-    .mongo-card {
-      border: var(--border);
-      padding: var(--s-4);
-      background: var(--surface);
-      border-radius: var(--radius);
-    }
-
-    .mongo-card h4 {
-      font-family: var(--font-mono);
-      font-size: var(--fs-sm);
-      color: var(--accent);
-      margin-bottom: var(--s-2);
-    }
-
-    .mongo-card p {
-      font-size: var(--fs-sm);
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     /* Footer */
     footer {
       padding: var(--s-5) 0;
@@ -380,7 +299,7 @@
 
     /* Responsive adjustments */
     @media (max-width: 860px) {
-      .hero-split, .visual-split, .insight-grid, .mongo-list {
+      .hero-split, .visual-split {
         grid-template-columns: 1fr;
         gap: var(--s-4);
       }
@@ -538,13 +457,9 @@
     </div>
   </section>
 
-  <!-- Section 3: Engineering & Architecture -->
-  
-
-  <!-- Footer -->
   <footer>
     <div class="container footer-content">
-      <span>Medical Insurance Cost Prediction Project • Classroom Deliverable</span>
+      <span>Medical Insurance Cost Prediction</span>
     </div>
   </footer>
 

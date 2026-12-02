@@ -5,9 +5,8 @@ creates classification target, performs train-test split, and scales features
 without data leakage.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
-import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -70,7 +69,7 @@ def prepare_data(
     random_state: int = RANDOM_STATE,
 ) -> Dict[str, Any]:
     """
-    End-to-end data preparation following strict anti-leakage rules:
+    End-to-end data preparation:
     1. Fetch DataFrame from MongoDB (unless pre-supplied).
     2. Check missing values and drop duplicate rows.
     3. Compute charges median and create binary classification label 'high_cost'.

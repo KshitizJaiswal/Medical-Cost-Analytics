@@ -1,8 +1,0 @@
-{
-  "median_charges": 9386.1613,
-  "best_regression_model": "RandomForestRegressor",
-  "best_classifier": "DecisionTreeClassifier",
-  "trained_at": "2026-10-29T21:39:49.748239+00:00",
-  "train_rows": 1069,
-  "test_rows": 268
-}
